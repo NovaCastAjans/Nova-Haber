@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA HABER | Haber Editörü</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+.editor{max-width:800px;margin:30px auto;background:white;padding:25px;border-radius:12px}
+.editor input,.editor textarea,.editor select{width:100%;padding:13px;margin:10px 0 18px;border:1px solid #ddd;border-radius:6px;font:inherit}
+.editor textarea{min-height:180px;resize:vertical}
+.editor button{background:#e31b35;color:white;border:0;padding:14px 25px;border-radius:6px;font-weight:bold}
+.editor a{display:inline-block;margin-top:20px;color:#e31b35;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="editor">
+<h2>NOVA HABER</h2>
+<h3>{{ 'Haberi Düzenle' if haber else 'Yeni Haber Yayınla' }}</h3>
+
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<label>Haber Başlığı</label>
+<input name="title" required maxlength="200" value="{{ haber.title if haber else '' }}" placeholder="Haber başlığını yazın">
+
+<label>Kategori</label>
+<select name="category" required>
+{% for kategori in ['Gündem','Kayseri','Türkiye','Dünya','Magazin','Medya','Spor','Teknoloji','Ekonomi','Kültür Sanat'] %}
+<option value="{{ kategori }}" {% if haber and haber.category == kategori %}selected{% endif %}>{{ kategori }}</option>
+{% endfor %}
+</select>
+
+<label>Kısa Açıklama</label>
+<textarea name="summary" required maxlength="500" placeholder="Haberin kısa özeti">{{ haber.summary if haber else '' }}</textarea>
+
+<label>Haber İçeriği</label>
+<textarea name="content" required placeholder="Haber metnini buraya yazın">{{ haber.content if haber else '' }}</textarea>
+
+<label>Haber Fotoğrafı</label>
+<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+<button type="submit">{{ 'GÜNCELLE' if haber else 'HABERİ YAYINLA' }}</button>
+</form>
+
+<a href="{{ url_for('dashboard') }}">← Yönetim Paneline Dön</a>
+</div>
+</body>
+</html>
+

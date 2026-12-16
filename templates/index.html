@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>NOVA HABER | Türkiye ve Kayseri Gündemi</title>
+
+    <meta name="description" content="NOVA HABER, Türkiye ve Kayseri gündeminden haberler, medya, magazin, spor, teknoloji ve kültür sanat gelişmeleri.">
+
+    <meta name="theme-color" content="#101827">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f5f7;
+            color: #20232a;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        header {
+            background: #101827;
+            color: white;
+        }
+
+        .top {
+            background: #d62828;
+            padding: 9px 5%;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .header-main {
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #ed3838;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .header-links a:hover {
+            color: #ed3838;
+        }
+
+        .category-nav {
+            background: #fff;
+            padding: 14px 5%;
+            display: flex;
+            gap: 23px;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .category-nav a {
+            color: #20232a;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .category-nav a:hover {
+            color: #d62828;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .breaking {
+            background: #fff;
+            border-left: 5px solid #d62828;
+            padding: 15px 18px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .breaking strong {
+            color: #d62828;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .breaking span {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #101827, #26364f);
+            color: white;
+            padding: 55px 35px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+        }
+
+        .welcome > p:first-child {
+            color: #ff6666;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .welcome h1 {
+            font-size: clamp(32px, 6vw, 55px);
+            margin: 15px 0;
+        }
+
+        .welcome h1 span {
+            color: #ed3838;
+        }
+
+        .welcome > p:last-child {
+            color: #d4d9e2;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            font-size: 22px;
+            border-left: 5px solid #d62828;
+            padding-left: 13px;
+            margin: 35px 0 22px;
+        }
+
+        .news {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 9px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            transition: transform .2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .placeholder {
+            height: 190px;
+            background: #18243a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 23px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .category {
+            display: inline-block;
+            color: #d62828;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+
+        .content p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .content small {
+            color: #999;
+        }
+
+        .empty-news {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            color: #777;
+        }
+
+        footer {
+            background: #101827;
+            color: #c4cad3;
+            margin-top: 60px;
+            padding: 45px 5% 20px;
+        }
+
+        .footer-main {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-main .logo {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-main p {
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 430px;
+        }
+
+        .footer-main h3 {
+            color: white;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .footer-main a {
+            display: block;
+            color: #c4cad3;
+            text-decoration: none;
+            font-size: 13px;
+            margin: 12px 0;
+        }
+
+        .footer-main a:hover {
+            color: #ff5555;
+        }
+
+        .footer-bottom {
+            max-width: 1250px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #303b4d;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .header-main {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header-links {
+                gap: 14px;
+            }
+
+            .header-links a {
+                font-size: 12px;
+            }
+
+            .welcome {
+                padding: 35px 22px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        TÜRKİYE'NİN DİJİTAL HABER PLATFORMU
+    </div>
+
+    <div class="header-main">
+        <div class="logo">
+            NOVA <span>HABER</span>
+        </div>
+
+        <div class="header-links">
+            <a href="/">ANA SAYFA</a>
+            <a href="/hakkimizda">HAKKIMIZDA</a>
+            <a href="/iletisim">İLETİŞİM</a>
+        </div>
+    </div>
+
+    <nav class="category-nav">
+        <a href="/?kategori=Gündem">GÜNDEM</a>
+        <a href="/?kategori=Kayseri">KAYSERİ</a>
+        <a href="/?kategori=Türkiye">TÜRKİYE</a>
+        <a href="/?kategori=Dünya">DÜNYA</a>
+        <a href="/?kategori=Magazin">MAGAZİN</a>
+        <a href="/?kategori=Medya">MEDYA</a>
+        <a href="/?kategori=Spor">SPOR</a>
+        <a href="/?kategori=Teknoloji">TEKNOLOJİ</a>
+        <a href="/?kategori=Ekonomi">EKONOMİ</a>
+        <a href="/?kategori=Kültür Sanat">KÜLTÜR SANAT</a>
+    </nav>
+</header>
+
+<main>
+
+    <div class="breaking">
+        <strong>SON DAKİKA</strong>
+        <span>NOVA HABER ile gündemi takip edin.</span>
+    </div>
+
+    <section class="welcome">
+        <p>BAĞIMSIZ • GÜNCEL • GÜVENİLİR</p>
+
+        <h1>Gündemin <span>Merkezi.</span></h1>
+
+        <p>
+            Türkiye'den, Kayseri'den ve dünyadan gelişmeler.
+            Haber, medya, kültür ve yaşamın nabzı NOVA HABER'de.
+        </p>
+    </section>
+
+    <h2 class="section-title">SON HABERLER</h2>
+
+    <section class="news">
+
+        {% for haber in haberler %}
+
+        <article class="card">
+
+            <a href="{{ url_for('news_detail', news_id=haber.id) }}">
+
+                {% if haber.image %}
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + haber.image) }}"
+                    alt="{{ haber.title }}"
+                    loading="lazy"
+                >
+
+                {% else %}
+
+                <div class="placeholder">
+                    NOVA HABER
+                </div>
+
+                {% endif %}
+
+                <div class="content">
+
+                    <span class="category">
+                        {{ haber.category }}
+                    </span>
+
+                    <h3>{{ haber.title }}</h3>
+
+                    <p>{{ haber.summary }}</p>
+
+                    <small>{{ haber.created_at }}</small>
+
+                </div>
+
+            </a>
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-news">
+            Henüz haber yayınlanmadı. Yeni haberlerimizi yakında burada bulabilirsiniz.
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="footer-main">
+
+        <div>
+            <div class="logo">
+                NOVA <span>HABER</span>
+            </div>
+
+            <p>
+                NOVA HABER, Nova Media Cast bünyesinde yürütülen
+                dijital haber platformudur. Türkiye ve Kayseri
+                gündeminden gelişmeleri okuyucularıyla buluşturmayı amaçlar.
+            </p>
+        </div>
+
+        <div>
+            <h3>KURUMSAL</h3>
+
+            <a href="/hakkimizda">Hakkımızda</a>
+            <a href="/iletisim">İletişim</a>
+            <a href="/kunye">Künye</a>
+        </div>
+
+        <div>
+            <h3>YAYIN POLİTİKASI</h3>
+
+            <a href="/yayin-ilkeleri">Yayın İlkeleri</a>
+            <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+            <a href="/sitemap.xml">Site Haritası</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 NOVA HABER – Nova Media Cast.
+        Tüm hakları saklıdır.
+    </div>
+
+</footer>
+
+</body>
+</html>
+

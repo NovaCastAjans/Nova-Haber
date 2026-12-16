@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ haber.title }} | NOVA HABER</title>
+<meta name="description" content="{{ haber.summary }}">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+<div class="top">TÜRKİYE'NİN DİJİTAL HABER PLATFORMU</div>
+<div class="logo">NOVA <span>HABER</span></div>
+<nav><a href="/">ANA SAYFA</a></nav>
+</header>
+
+<main style="max-width:850px">
+<div class="content" style="background:white;padding:25px;border-radius:10px">
+<span class="category">{{ haber.category }}</span>
+<h1 style="margin:15px 0">{{ haber.title }}</h1>
+<p style="color:#777;margin-bottom:20px">{{ haber.created_at }}</p>
+
+{% if haber.image %}
+<img src="{{ url_for('static', filename='uploads/' + haber.image) }}" alt="{{ haber.title }}" style="width:100%;border-radius:8px;margin-bottom:25px">
+{% endif %}
+
+<h3>{{ haber.summary }}</h3>
+<div style="line-height:1.9;margin-top:20px;white-space:pre-line">{{ haber.content }}</div>
+<a href="/" style="display:inline-block;margin-top:30px;color:#e31b35">← Ana sayfaya dön</a>
+</div>
+</main>
+
+<footer>
+<div class="logo">NOVA <span>HABER</span></div>
+<p>© 2026 NOVA HABER</p>
+</footer>
+</body>
+</html>
+

@@ -1,0 +1,159 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f3f4f6;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #101827;
+    color: white;
+}
+
+.top {
+    background: #e31b35;
+    padding: 9px 5%;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.logo {
+    padding: 22px 5%;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #e31b35;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    padding: 15px 5%;
+    border-top: 1px solid #293448;
+    overflow-x: auto;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 16px;
+}
+
+.breaking {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.breaking strong {
+    color: #e31b35;
+}
+
+.welcome {
+    background: #101827;
+    color: white;
+    padding: 55px 25px;
+    margin: 25px 0;
+    border-radius: 9px;
+}
+
+.welcome p {
+    color: #c5cbd5;
+    margin-bottom: 15px;
+}
+
+.welcome h1 {
+    font-size: clamp(32px, 7vw, 55px);
+    margin-bottom: 15px;
+}
+
+.welcome h1 span {
+    color: #ed344b;
+}
+
+.section-title {
+    border-left: 5px solid #e31b35;
+    padding-left: 12px;
+    margin-bottom: 20px;
+}
+
+.news {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.placeholder {
+    height: 155px;
+    background: #202c40;
+    color: #e31b35;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.content {
+    padding: 20px;
+}
+
+.category {
+    color: #e31b35;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.content h3 {
+    margin: 12px 0;
+    font-size: 19px;
+}
+
+.content p {
+    color: #687386;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.content small {
+    color: #929aaa;
+}
+
+footer {
+    background: #101827;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 40px;
+}
+
+footer .logo {
+    padding: 0 0 15px;
+}
+
