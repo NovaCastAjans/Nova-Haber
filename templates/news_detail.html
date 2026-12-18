@@ -22,7 +22,7 @@
 <p style="color:#777;margin-bottom:20px">{{ haber.created_at }}</p>
 
 {% if haber.image %}
-<img src="{{ url_for('static', filename='uploads/' + haber.image) }}" alt="{{ haber.title }}" style="width:100%;border-radius:8px;margin-bottom:25px">
+<img src="{{ image_url(haber.image) }}" alt="{{ haber.title }}" style="width:100%;border-radius:8px;margin-bottom:25px">
 {% endif %}
 
 <h3>{{ haber.summary }}</h3>

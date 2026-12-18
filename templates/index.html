@@ -379,7 +379,7 @@
                 {% if haber.image %}
 
                 <img
-                    src="{{ url_for('static', filename='uploads/' + haber.image) }}"
+                    src="{{ image_url(haber.image) }}"
                     alt="{{ haber.title }}"
                     loading="lazy"
                 >
